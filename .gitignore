@@ -1,0 +1,25 @@
+# Dependency directories
+/node_modules
+/.pnpm
+/bun.lockb
+
+# VS Code extendable output channel
+/.vsix
+
+# Local configuration file (gitignored)
+/.env.local
+
+# Environment variables file (gitignored)
+/.env
+
+# VS Code test artifacts
+/.vscode-test/
+
+# Production build output
+/dist
+/dist-standalone
+
+# Miscellaneous
+*.swp
+*.8mo
+```

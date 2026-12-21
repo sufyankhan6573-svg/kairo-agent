@@ -1,0 +1,184 @@
+{
+  "name": "kairo-agent",
+  "displayName": "Kairo",
+  "description": "Autonomous coding agent right in your IDE, capable of creating/editing files, running commands, using the browser, and more with your permission every step of the way.",
+  "version": "4.1.30",
+  "icon": "assets/icons/icon.png",
+  "engines": {
+    "vscode": "^1.101.0"
+  },
+  "author": {
+    "name": "Kairo Bot Inc."
+  },
+  "license": "Apache-2.0",
+  "publisher": "sufyankhan6573-svg",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sufyankhan6573-svg/kairo-agent"
+  },
+  "homepage": "https://kairo.bot",
+  "categories": [
+    "AI",
+    "Chat",
+    "Programming Languages",
+    "Education",
+    "Snippets",
+    "Testing"
+  ],
+  "keywords": [
+    "kairo",
+    "agent",
+    "coding",
+    "ai",
+    "llm",
+    "autonomous"
+  ],
+  "activationEvents": [
+    "onLanguage",
+    "onUri",
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "icons": {
+      "cline-icon": {
+        "description": "kairo",
+        "default": {
+          "fontPath": "assets/icons/kairo-bot.woff",
+          "fontCharacter": "\\e900"
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "KairoWalkthrough",
+        "title": "Meet Kairo, your new coding partner",
+        "description": "Kairo codes like a developer because it thinks like one. Here are 5 ways to put it to work:",
+        "steps": [
+          {
+            "id": "welcome",
+            "title": "Start with a Goal, Not Just a Prompt",
+            "description": "Tell Kairo what you want to achieve. It plans, asks, and then codes, like a true partner.",
+            "media": {
+              "markdown": "walkthrough/step1.md"
+            }
+          },
+          {
+            "id": "learn",
+            "title": "Let Kairo Learn Your Codebase",
+            "description": "Point Kairo to your project. It builds understanding to make smart, context-aware changes.",
+            "media": {
+              "markdown": "walkthrough/step2.md"
+            }
+          },
+          {
+            "id": "advanced-features",
+            "title": "Always Use the Best AI Models",
+            "description": "Kairo empowers you with State-of-the-Art AI, connecting to top models (Anthropic, Gemini, OpenAI & more).",
+            "media": {
+              "markdown": "walkthrough/step3.md"
+            }
+          },
+          {
+            "id": "mcp",
+            "title": "Extend with Powerful Tools (MCP)",
+            "description": "Connect to databases, APIs, and other external tools through MCP.",
+            "media": {
+              "markdown": "walkthrough/step4.md"
+            }
+          },
+          {
+            "id": "getting-started",
+            "title": "You're Always in Control",
+            "description": "Review Kairo's plans and diffs. Approve changes before they happen. No surprises.",
+            "media": {
+              "markdown": "walkthrough/step5.md"
+            },
+            "content": {
+              "path": "walkthrough/step5.md"
+            }
+          }
+        ]
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "kairo-ActivityBar",
+          "title": "Kairo",
+          "icon": "assets/icons/kairo-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "kairo-ActivityBar": [
+        {
+          "type": "webview",
+          "id": "kairo-dev.SidebarProvider",
+          "name": "",
+          "icon": "assets/icons/kairo-icon.svg"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "kairo.plusButtonClicked",
+        "title": "New Task",
+        "icon": "$(add)"
+      },
+      {
+        "command": "kairo.mcpButtonClicked",
+        "title": "MCP Servers",
+        "icon": "$(server)"
+      },
+      {
+        "command": "kairo.marketplaceButtonClicked",
+        "title": "Customize",
+        "icon": "$(wrench)"
+      },
+      {
+        "command": "kairo.historyButtonClicked",
+        "title": "History",
+        "icon": "$(history)"
+      },
+      {
+        "command": "kairo.accountButtonClicked",
+        "title": "Account",
+        "icon": "$(account)"
+      },
+      {
+        "command": "kairo.settingsButtonClicked",
+        "title": "Settings",
+        "icon": "$(settings-gear)"
+      },
+      {
+        "command": "kairo.dev.createTestTasks",
+        "title": "Create Test Tasks",
+        "icon": "$(test)"
+      }
+    ]
+  },
+  "scripts": {
+    "build": "bun run bundle",
+    "bundle": "esbuild src/extension.ts --bundle --minify --inject:alias --target=es2020 --platform:node --outfile=dist/extension.js",
+    "package": "vsce package",
+    "lint": "bun run eslint",
+    "test": "bun run vitest"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.37.0",
+    "@google/genai": "^1.30.0",
+    "@opentelemetry/api": "^1.9.0",
+    "openai": "^6.21.0",
+    "uuid": "^11.1.0",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.101.0",
+    "@vscode/codicons": "^0.0.36",
+    "typescript": "^5.4.5",
+    "esbuild": "^0.25.0",
+    "vsce": "^2.15.0"
+  }
+}
